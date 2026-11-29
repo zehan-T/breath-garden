@@ -30,7 +30,7 @@ Breath Garden is currently a mobile-first browser prototype. A User selects a sh
 - In Breathe, the system estimates breath sound from live level and broad, noise-like frequency energy. Duration and relative strength affect flower growth. It does not measure physical airflow or lung capacity.
 - In Hum, the system estimates humming response from live level and tonal frequency concentration. Duration and relative strength affect flower growth.
 - The flower must react visibly within the same moment as the sound. Stronger input may add light or movement, but stronger is never presented as better.
-- Once valid input is active, it supplies a comfortable baseline growth rate and relative strength adds acceleration. A continuous gentle 15-second input should reveal most of the flower; Users should not need to blow or hum forcefully.
+- Once valid input is active, it supplies a comfortable baseline growth rate and relative strength adds acceleration. Several seconds of detected gentle breath should show visible sprouting in a 15-second session. The practice screen shows a live Mic signal percentage alongside the glow.
 - Background sound or silence must not grow the flower. Input must rise above a calibration-derived trigger and persist briefly before growth begins. Mode-specific spectral characteristics adjust sensitivity but are not a hard rejection gate because mobile audio processing varies by device.
 - A session with less than one second of accepted input does not create or save a flower; the result explains that the seed is still waiting.
 - Finishing a session creates a local flower record containing mode, date, duration, active time, relative strength, growth, and a saved flower plan.
@@ -38,7 +38,7 @@ Breath Garden is currently a mobile-first browser prototype. A User selects a sh
 - Each new session randomly chooses from four recognizable flower types: Cloud Bloom, Moon Bell, Orchid Veil, and Peony Mist. A 15-second session grows one flower, a 30-second session grows two different flowers, and a 60-second session grows three different flowers. Flowers in a bouquet grow together with small timing differences and share one exact ground baseline.
 - The random flower plan is chosen once at the beginning and saved with the result. Practice, result, and Garden therefore show the same flower or bouquet, including after refresh. Older saved records without a flower plan remain displayable through a backwards-compatible fallback.
 - Star Petal is no longer generated or rendered. Existing saved Star Petal entries are preserved but displayed as Peony Mist rather than deleting the User's Garden record.
-- Each Garden card reconstructs only the final saved stem, leaf, and bloom stage from that session's `growth` value. It labels the entry with bloom count, date, duration, and growth percentage; Garden does not replay the animation.
+- Growth reveals a seed, roots under the soil line, a rising stem, leaves, and a bud that opens into a bloom. Each Garden card displays the final saved growth stage with bloom count, date, duration, and growth percentage.
 - If microphone access is denied, unsupported, or unavailable outside a secure context, the User sees a specific recovery message instead of a broken practice screen.
 - All controls have text labels or accessible names, visible keyboard focus, sufficient touch size, and reduced motion support.
 

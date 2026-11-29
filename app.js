@@ -14,10 +14,12 @@ function createSvgNode(name, attributes = {}) {
 
 function getGrowthStages(growth) {
   return {
-    stem: clamp(growth / 0.42),
-    leftLeaf: clamp((growth - 0.12) / 0.24),
-    rightLeaf: clamp((growth - 0.25) / 0.24),
-    bloom: clamp((growth - 0.38) / 0.62),
+    root: clamp(growth / 0.18),
+    stem: clamp((growth - 0.08) / 0.45),
+    leftLeaf: clamp((growth - 0.24) / 0.15),
+    rightLeaf: clamp((growth - 0.33) / 0.16),
+    bud: clamp((growth - 0.49) / 0.08),
+    bloom: clamp((growth - 0.55) / 0.45),
   };
 }
 
@@ -209,16 +211,20 @@ function appendBloomShape(group, type) {
   }));
 }
 
-function applyFlowerGrowth(entry, overallGrowth, sound = 0) {
-  const flowerGrowth = clamp(overallGrowth * (Number(entry.spec.pace) || 1) - (Number(entry.spec.delay) || 0));
+function applyFlowerGrowth(entry, overallGrowth) {
+  const pace = Number(entry.spec.pace) || 1;
+  const delay = Number(entry.spec.delay) || 0;
+  const flowerGrowth = clamp(overallGrowth + (1 - overallGrowth) * (overallGrowth * (pace - 1) - delay));
   const stages = getGrowthStages(flowerGrowth);
+  entry.group.style.setProperty("--preview-root", stages.root.toFixed(3));
+  entry.group.style.setProperty("--preview-seed", (1 - stages.stem).toFixed(3));
   entry.group.style.setProperty("--preview-stem", stages.stem.toFixed(3));
   entry.group.style.setProperty("--preview-left", stages.leftLeaf.toFixed(3));
   entry.group.style.setProperty("--preview-left-scale", (0.35 + stages.leftLeaf * 0.65).toFixed(3));
   entry.group.style.setProperty("--preview-right", stages.rightLeaf.toFixed(3));
   entry.group.style.setProperty("--preview-right-scale", (0.35 + stages.rightLeaf * 0.65).toFixed(3));
   entry.group.style.setProperty("--preview-bloom", stages.bloom.toFixed(3));
-  entry.group.style.setProperty("--preview-sound", sound.toFixed(3));
+  entry.group.style.setProperty("--preview-bud", (stages.bud * (1 - stages.bloom)).toFixed(3));
 }
 
 function createFlowerCluster(bloom, className) {
@@ -226,7 +232,7 @@ function createFlowerCluster(bloom, className) {
   const flowerSpecs = normalizeFlowerPlan(bloom);
   const layout = getFlowerLayout(flowerSpecs.length);
   const svg = createSvgNode("svg", {
-    viewBox: "0 0 420 390",
+    viewBox: "0 0 420 425",
     class: className,
     role: "img",
     "aria-label": `${flowerSpecs.length} ${flowerSpecs.length === 1 ? "flower" : "flowers"} at ${Math.round(growth * 100)} percent growth`,
@@ -247,10 +253,30 @@ function createFlowerCluster(bloom, className) {
       rx: 62,
       ry: 10,
     });
+    const soil = createSvgNode("path", {
+      class: "garden-flower__soil",
+      d: "M110 365 H210 Q200 401 160 418 Q120 401 110 365Z",
+    });
+    const roots = createSvgNode("g", { class: "garden-flower__roots" });
+    const rootPaths = [
+      "M160 365 C160 377 152 396 156 411",
+      "M159 372 C147 375 144 385 134 389",
+      "M156 381 C167 382 176 392 181 399",
+      "M152 392 C147 393 141 398 139 402",
+    ];
+    rootPaths.forEach((d, index) => roots.append(createSvgNode("path", {
+      d,
+      pathLength: 1,
+      class: index === 0 ? "garden-flower__taproot" : "garden-flower__rootlet",
+    })));
+    const seed = createSvgNode("ellipse", {
+      class: "garden-flower__seed",
+      cx: 160, cy: 365, rx: 8, ry: 5,
+    });
     const stem = createSvgNode("path", {
       class: "garden-flower__stem",
       pathLength: 1,
-      d: "M160 360 C151 294 178 240 162 185 C151 146 164 124 168 108",
+      d: "M160 365 C151 294 178 240 162 185 C151 146 164 124 168 108",
     });
     const leftLeaf = createSvgNode("path", {
       class: "garden-flower__leaf garden-flower__leaf--left",
@@ -264,7 +290,11 @@ function createFlowerCluster(bloom, className) {
       class: `garden-flower__bloom garden-flower__bloom--${spec.type}`,
     });
     appendBloomShape(flower, spec.type);
-    plant.append(ground, stem, leftLeaf, rightLeaf, flower);
+    const bud = createSvgNode("path", {
+      class: "garden-flower__bud",
+      d: "M168 112 C148 105 152 89 168 77 C185 91 187 105 168 112Z",
+    });
+    plant.append(soil, ground, roots, seed, stem, leftLeaf, rightLeaf, bud, flower);
     svg.append(plant);
     const entry = { group: plant, spec };
     applyFlowerGrowth(entry, growth);
@@ -295,6 +325,7 @@ const elements = {
   calibrationLabel: document.querySelector("#calibration-label"),
   liveInstruction: document.querySelector("#live-instruction"),
   liveDetail: document.querySelector("#live-detail"),
+  signalReadout: document.querySelector("#signal-readout"),
   liveFlower: document.querySelector("#live-flower"),
   ambientOrb: document.querySelector("#ambient-orb"),
   resultTitle: document.querySelector("#result-title"),
@@ -537,6 +568,7 @@ function resetFlower() {
   elements.liveFlower.replaceChildren(cluster.svg);
   state.liveFlowerEntries = cluster.entries;
   elements.liveFlower.classList.remove("is-responding");
+  elements.signalReadout.textContent = "Mic signal 0%";
   elements.progressBar.style.width = "0%";
 }
 
@@ -621,19 +653,21 @@ function runSession(now) {
   const targetStrength = state.inputActive ? metrics.strength : 0;
   state.smoothedStrength = state.smoothedStrength * 0.72 + targetStrength * 0.28;
 
-  const growing = state.inputActive && state.smoothedStrength > activationThreshold;
+  const growing = state.inputActive && metrics.strength > activationThreshold
+    && state.smoothedStrength > activationThreshold;
   if (growing) {
     state.activeSeconds += deltaSeconds;
     state.strengthTotal += state.smoothedStrength;
     state.activeSamples += 1;
-    const activeGrowthRate = 0.48 + state.smoothedStrength * 0.72;
+    const activeGrowthRate = 1.8 + state.smoothedStrength * 0.55;
     state.growth = clamp(state.growth + activeGrowthRate * deltaSeconds / (state.duration * 0.78));
   }
 
   updateFlower(state.growth, state.smoothedStrength);
-  const responding = growing && metrics.strength > activationThreshold;
-  elements.liveFlower.classList.toggle("is-responding", responding);
-  updateInstruction(state.smoothedStrength, responding);
+  const signal = `Mic signal ${Math.round(metrics.rawStrength * 100)}%`;
+  if (elements.signalReadout.textContent !== signal) elements.signalReadout.textContent = signal;
+  elements.liveFlower.classList.toggle("is-responding", growing);
+  updateInstruction(state.smoothedStrength, growing);
 
   const progress = clamp(elapsedSeconds / state.duration);
   const remaining = Math.max(0, state.duration - elapsedSeconds);
@@ -645,7 +679,7 @@ function runSession(now) {
 }
 
 function updateFlower(growth, strength) {
-  state.liveFlowerEntries.forEach((entry) => applyFlowerGrowth(entry, growth, strength));
+  state.liveFlowerEntries.forEach((entry) => applyFlowerGrowth(entry, growth));
   elements.ambientOrb.style.setProperty("--sound", strength.toFixed(3));
 }
 
