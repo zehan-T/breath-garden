@@ -38,7 +38,7 @@ Breath Garden is currently a mobile-first browser prototype. A User selects a sh
 - Each new session randomly chooses from four recognizable flower types: Cloud Bloom, Moon Bell, Orchid Veil, and Peony Mist. A 15-second session grows one flower, a 30-second session grows two different flowers, and a 60-second session grows three different flowers. Flowers in a bouquet grow together with small timing differences and share one exact ground baseline.
 - The random flower plan is chosen once at the beginning and saved with the result. Practice, result, and Garden therefore show the same flower or bouquet, including after refresh. Older saved records without a flower plan remain displayable through a backwards-compatible fallback.
 - Star Petal is no longer generated or rendered. Existing saved Star Petal entries are preserved but displayed as Peony Mist rather than deleting the User's Garden record.
-- Growth reveals a seed, roots under the soil line, a rising stem, leaves, and a bud that opens into a bloom. Each Garden card displays the final saved growth stage with bloom count, date, duration, and growth percentage.
+- Growth begins with a seed at ground level. A stem rises directly from the seed, leaves unfold, and a bud opens into a bloom. Each Garden card displays the final saved growth stage with bloom count, date, duration, and growth percentage.
 - If microphone access is denied, unsupported, or unavailable outside a secure context, the User sees a specific recovery message instead of a broken practice screen.
 - All controls have text labels or accessible names, visible keyboard focus, sufficient touch size, and reduced motion support.
 

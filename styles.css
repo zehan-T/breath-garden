@@ -679,25 +679,6 @@ h2 {
   stroke-dashoffset: calc(1 - var(--preview-stem, 0));
 }
 
-.garden-flower__soil {
-  fill: #e9dff1;
-  opacity: 0.64;
-}
-
-.garden-flower__roots path {
-  fill: none;
-  stroke: #9a7ca8;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: calc(1 - var(--preview-root, 0));
-}
-
-.garden-flower__roots .garden-flower__rootlet {
-  stroke-width: 1.6;
-  stroke-dashoffset: clamp(0, calc(1.4 - var(--preview-root, 0) * 1.4), 1);
-}
-
 .garden-flower__seed {
   fill: #b898b5;
   stroke: #f6ebff;
