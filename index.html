@@ -6,11 +6,11 @@
     <meta name="theme-color" content="#f8f7ff" />
     <meta
       name="description"
-      content="Breath Garden turns breath sounds and humming into a growing digital flower."
+      content="Breath Garden turns gentle breath sounds into a growing digital flower."
     />
     <title>Breath Garden</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=breath-feedback" />
+    <script src="app.js?v=breath-feedback" defer></script>
   </head>
   <body>
     <main class="app-shell">
@@ -47,15 +47,6 @@
               <span class="mode-card__check" aria-hidden="true">✓</span>
             </button>
 
-            <button class="mode-card" type="button" data-mode="hum" role="radio" aria-checked="false">
-              <span class="mode-card__icon mode-card__icon--hum" aria-hidden="true">♪</span>
-              <span class="mode-card__copy">
-                <strong>Hum</strong>
-                <small>Hold a comfortable humming sound</small>
-              </span>
-              <span class="mode-card__check" aria-hidden="true">✓</span>
-            </button>
-
             <button class="mode-card mode-card--locked" type="button" disabled>
               <span class="mode-card__icon" aria-hidden="true">✦</span>
               <span class="mode-card__copy">
@@ -82,7 +73,8 @@
           <p><strong>No recording.</strong> Sound is analyzed live in this browser and never uploaded.</p>
         </div>
 
-        <button id="begin-button" class="primary-button" type="button">
+        <p id="begin-tip" class="begin-tip">Stay quiet for a moment, then breathe out gently when prompted.</p>
+        <button id="begin-button" class="primary-button" type="button" aria-describedby="begin-tip">
           Begin Breathe
           <span aria-hidden="true">→</span>
         </button>
@@ -118,16 +110,9 @@
 
         <div class="practice-guidance">
           <p id="calibration-label" class="calibration-label">Preparing microphone…</p>
-          <h2 id="live-instruction">Stay quiet for a moment</h2>
+          <h2 id="live-instruction" aria-live="polite">Stay quiet for a moment</h2>
           <p id="live-detail">We will learn the sound level around you.</p>
 
-          <div class="sound-meter" aria-label="Live sound strength">
-            <span id="sound-meter-fill"></span>
-          </div>
-          <div class="meter-labels" aria-hidden="true">
-            <span>Soft</span><span>Strong</span>
-          </div>
-          <p id="signal-readout" class="signal-readout" aria-live="polite">Mic signal 0%</p>
         </div>
 
         <button id="stop-button" class="secondary-button" type="button">Finish early</button>

@@ -16,14 +16,15 @@ When you begin this step, start a fresh chat so its transcript stays clean. For 
 
 ## Intended experience
 
-Breath Garden is currently a mobile-first browser prototype. A User chooses Breathe or Hum, selects a short duration, grants microphone permission, completes a quiet calibration, and then uses breath noise or humming to grow a flower in real time. The finished flower is saved in a private garden on that device. The experience should feel calm, beautiful, responsive, and encouraging rather than diagnostic or competitive.
+Breath Garden is currently a mobile-first browser prototype. A User selects a short Breathe session, grants microphone permission, completes a quiet calibration, and then uses breath noise to grow a flower in real time. The finished flower is saved in a private garden on that device. The experience should feel calm, beautiful, responsive, and encouraging rather than diagnostic or competitive.
 
 ## Behavior and acceptance checks
 
 ### Approved Phase 2 behavior
 
 - The interface is designed for a phone-width viewport and remains usable on a larger screen inside a phone-sized frame.
-- Users can choose Breathe or Hum and a 15-, 30-, or 60-second prototype session. Sing is visible but unavailable.
+- Users can start a 15-, 30-, or 60-second Breathe session. Sing is visible but unavailable. Hum is hidden from the home screen.
+- Before beginning, Users are prompted to stay quiet briefly and then breathe out gently once prompted. In practice, petals glow and a short status confirms detection while accepted input is present.
 - Microphone access is requested only after the User presses the Begin button. The interface explains that audio is analyzed locally and is not recorded or uploaded.
 - Each session begins with a short quiet calibration so that response is relative to the current device and room.
 - In Breathe, the system estimates breath sound from live level and broad, noise-like frequency energy. Duration and relative strength affect flower growth. It does not measure physical airflow or lung capacity.

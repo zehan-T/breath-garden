@@ -295,8 +295,6 @@ const elements = {
   calibrationLabel: document.querySelector("#calibration-label"),
   liveInstruction: document.querySelector("#live-instruction"),
   liveDetail: document.querySelector("#live-detail"),
-  soundMeterFill: document.querySelector("#sound-meter-fill"),
-  signalReadout: document.querySelector("#signal-readout"),
   liveFlower: document.querySelector("#live-flower"),
   ambientOrb: document.querySelector("#ambient-orb"),
   resultTitle: document.querySelector("#result-title"),
@@ -538,8 +536,7 @@ function resetFlower() {
   const cluster = createFlowerCluster({ ...plan, growth: 0 }, "live-flower__svg");
   elements.liveFlower.replaceChildren(cluster.svg);
   state.liveFlowerEntries = cluster.entries;
-  elements.soundMeterFill.style.width = "0%";
-  elements.signalReadout.textContent = "Mic signal 0%";
+  elements.liveFlower.classList.remove("is-responding");
   elements.progressBar.style.width = "0%";
 }
 
@@ -624,7 +621,8 @@ function runSession(now) {
   const targetStrength = state.inputActive ? metrics.strength : 0;
   state.smoothedStrength = state.smoothedStrength * 0.72 + targetStrength * 0.28;
 
-  if (state.inputActive && state.smoothedStrength > activationThreshold) {
+  const growing = state.inputActive && state.smoothedStrength > activationThreshold;
+  if (growing) {
     state.activeSeconds += deltaSeconds;
     state.strengthTotal += state.smoothedStrength;
     state.activeSamples += 1;
@@ -633,9 +631,9 @@ function runSession(now) {
   }
 
   updateFlower(state.growth, state.smoothedStrength);
-  elements.soundMeterFill.style.width = `${Math.round(metrics.rawStrength * 100)}%`;
-  elements.signalReadout.textContent = `Mic signal ${Math.round(metrics.rawStrength * 100)}%`;
-  updateInstruction(state.smoothedStrength);
+  const responding = growing && metrics.strength > activationThreshold;
+  elements.liveFlower.classList.toggle("is-responding", responding);
+  updateInstruction(state.smoothedStrength, responding);
 
   const progress = clamp(elapsedSeconds / state.duration);
   const remaining = Math.max(0, state.duration - elapsedSeconds);
@@ -649,20 +647,16 @@ function runSession(now) {
 function updateFlower(growth, strength) {
   state.liveFlowerEntries.forEach((entry) => applyFlowerGrowth(entry, growth, strength));
   elements.ambientOrb.style.setProperty("--sound", strength.toFixed(3));
-  elements.soundMeterFill.style.width = `${Math.round(strength * 100)}%`;
 }
 
-function updateInstruction(strength) {
+function updateInstruction(strength, responding = false) {
   if (state.mode === "breath") {
-    if (strength < 0.075) {
-      elements.liveInstruction.textContent = "Send a soft breeze";
-      elements.liveDetail.textContent = "Hold the phone 3–8 cm away and blow gently toward its microphone.";
-    } else if (strength < 0.55) {
-      elements.liveInstruction.textContent = "The garden feels you";
-      elements.liveDetail.textContent = "Keep the breeze comfortable and steady.";
-    } else {
-      elements.liveInstruction.textContent = "A bright, strong breeze";
-      elements.liveDetail.textContent = "Ease back whenever you need. Stronger is not better.";
+    const instruction = responding ? "Your flower feels the breeze" : "Breathe out gently";
+    if (elements.liveInstruction.textContent !== instruction) {
+      elements.liveInstruction.textContent = instruction;
+      elements.liveDetail.textContent = responding
+        ? "Keep your breath comfortable and rest whenever you need."
+        : "Hold the phone 3–8 cm away and breathe out softly toward its microphone.";
     }
   } else if (strength < 0.075) {
     elements.liveInstruction.textContent = "Begin a gentle hum";

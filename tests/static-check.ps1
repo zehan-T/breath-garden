@@ -22,7 +22,8 @@ $localRefs = [regex]::Matches($html, '(?:src|href)="([^"]+)"') |
   Where-Object { $_ -notmatch '^(https?:|#)' }
 
 foreach ($reference in $localRefs) {
-  $target = Join-Path $projectRoot $reference
+  $resourcePath = ($reference -split '[?#]', 2)[0]
+  $target = Join-Path $projectRoot $resourcePath
   if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
     $failures.Add("Missing local resource: $reference")
   }
