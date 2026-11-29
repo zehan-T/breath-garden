@@ -154,17 +154,10 @@ h2 {
 }
 
 .brand-lockup h1 {
-  margin-bottom: 1px;
+  margin-bottom: 12px;
   font-size: clamp(2.55rem, 12vw, 3.45rem);
   line-height: 0.96;
   letter-spacing: -0.045em;
-}
-
-.brand-cn {
-  margin: 7px 0 10px;
-  color: var(--lavender-deep);
-  font-size: 0.88rem;
-  letter-spacing: 0.26em;
 }
 
 .lede {
