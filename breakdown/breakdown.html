@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Breath Garden | Project Breakdown</title>
+<style>
+@page { size: letter; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eae4de; color: #292522; font: 12pt/1.5 "Segoe UI", sans-serif; }
+.page { width: 8.5in; height: 11in; margin: 0 auto; padding: .62in .7in .64in; position: relative; background: #fff; break-after: page; }
+.page:last-child { break-after: auto; }
+@media print { body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+h1,h2,h3,p,figure { margin: 0; }
+h1,h2 { font-weight: 400; line-height: 1.04; letter-spacing: -.04em; }
+h1 { font-size: 68pt; }
+h2 { font-size: 46pt; color: #a54612; }
+h3 { font-size: 12pt; font-weight: 700; color: #983d0c; margin-bottom: 6pt; }
+p + p { margin-top: 11pt; }
+a { color: #963a0c; text-underline-offset: 3px; }
+.kicker { font-size: 9pt; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; color: #963a0c; }
+header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14pt; border-bottom: 1px solid #e7d7c8; margin-bottom: 24pt; }
+header span { font-size: 9pt; color: #6c574a; }
+footer { position: absolute; left: .7in; right: .7in; bottom: .35in; padding-top: 7pt; border-top: 1px solid #eadbcf; display: flex; justify-content: space-between; color: #684d3c; font-size: 8.5pt; }
+.cover { background: #fff; }
+.cover-panel { height: 8.75in; color: #fff; background: linear-gradient(112deg,#a64512,#a4420d 57%,#752d0a); padding: .45in; display: flex; flex-direction: column; justify-content: space-between; }
+.cover-panel .kicker { color: #ffe2be; }
+.cover-panel img { display: block; width: 100%; height: 3.2in; object-fit: contain; margin-top: .25in; }
+.cover-panel p { max-width: 4in; color: #fff1e2; margin-top: 13pt; }
+.cover-panel a { color: white; }
+.intro { font-size: 16pt; line-height: 1.45; max-width: 6.05in; margin: 18pt 0 24pt; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: .34in; }
+.columns > div > section + section { margin-top: 17pt; }
+.band { background: linear-gradient(95deg,#a64512,#c35913); padding: 26pt 23pt; color: white; margin-bottom: 19pt; }
+.band h2,.band .kicker { color: white; }
+.band .kicker { margin-bottom: 8pt; }
+.callout { margin-top: 23pt; padding: 17pt 19pt; background: #fff0dd; border-left: 4px solid #c35913; }
+.callout p { font-size: 11.5pt; }
+.concept { margin-top: 22pt; }
+.concept img { width: 100%; height: 1.92in; object-fit: contain; background: #171421; display: block; }
+figcaption { margin-top: 6pt; color: #66564c; font-size: 9pt; line-height: 1.35; }
+.specimens { margin: 17pt 0 20pt; padding: 12pt 12pt 10pt; background: #f7f2fd; border-bottom: 3px solid #ae8fc9; }
+.specimens img { display: block; width: 100%; height: 2.4in; object-fit: contain; }
+.names { display: grid; grid-template-columns: repeat(4,1fr); width: 4.86in; max-width: 100%; margin: 0 auto; text-align: center; font-size: 8.5pt; font-weight: 600; }
+.flow { display: grid; grid-template-columns: 1fr 28pt 1fr; align-items: stretch; gap: 8pt 4pt; margin: 18pt 0 23pt; }
+.flow > div { min-height: 75pt; padding: 11pt 12pt; background: #f9efe3; border-top: 3px solid #b54c11; }
+.flow span { align-self: center; text-align: center; color: #9d3c0d; font-size: 21pt; }
+.flow strong,.flow small { display: block; }
+.flow small { font-size: 9.5pt; line-height: 1.35; margin-top: 4pt; }
+.flow .down { grid-column: 3; line-height: 1; }
+.decisions { display: grid; grid-template-columns: 1.66fr 1fr; gap: .31in; margin-top: 20pt; }
+.decision { border-top: 1px solid #e3cbbb; padding-top: 9pt; margin-bottom: 13pt; }
+.decision p,.side p { font-size: 10.7pt; line-height: 1.43; }
+.side { align-self: start; background: #a74612; color: #fff; padding: 17pt; }
+.side h3 { color: #fff6eb; }
+.side p + h3 { margin-top: 17pt; }
+.sources { padding-left: 15pt; font-size: 10pt; }
+.sources li + li { margin-top: 7pt; }
+.checklist { margin-top: 18pt; }
+.checklist p { padding: 8pt 0; margin: 0; border-bottom: 1px solid #ebdccf; font-size: 11pt; }
+</style>
+</head>
+<body>
+<article class="page cover">
+  <header><p class="kicker">The University of Texas at Austin</p><span>AET 330T AI Explorations · Fall 2026</span></header>
+  <div class="cover-panel">
+    <div><div class="kicker">Project breakdown</div><img src="flower-specimens.svg" alt="Four flower designs rendered from project geometry"></div>
+    <div><h1>Breath<br>Garden</h1><p>A mobile web practice where gentle exhalations grow a digital bouquet.</p><p><a href="https://zehan-t.github.io/breath-garden/">Try the project</a> &nbsp;·&nbsp; <a href="https://github.com/zehan-T/breath-garden">View the repository</a></p></div>
+  </div>
+</article>
+<article class="page">
+  <header><p class="kicker">Breath Garden</p><span>Project overview</span></header>
+  <h2>Make the breath visible</h2>
+  <p class="intro">I teach and study voice. Breathing exercises open many lessons and practice sessions, but the repetition can feel tedious. I wanted a short practice where someone could immediately see what their breath was doing on screen.</p>
+  <div class="columns">
+    <div><section><h3>The experience</h3><p>Choose a session length, allow microphone access, stay quiet during calibration, and then exhale gently toward the phone. A glow and a short message acknowledge detected breath as the flower grows.</p></section></div>
+    <div><section><h3>The goal</h3><p>Make the exercise easy to begin and pleasant to repeat. A saved bouquet is a small record of practice. The microphone percentage reflects relative sound input and carries no assessment of airflow, vocal technique, or lung capacity.</p></section></div>
+  </div>
+  <figure class="concept"><img src="../assets/breath-garden-logo-concept.png" alt="An illuminated blue and lavender breath line curls into a flower"><figcaption>Phase 1 logo concept made with OpenAI image generation. The curved breath line informed the early branding.</figcaption></figure>
+  <footer><span>AET 330T AI Explorations</span><span>02</span></footer>
+</article>
+<article class="page">
+  <header><p class="kicker">Breath Garden</p><span>Interaction design</span></header>
+  <h2>From seed to bloom</h2>
+  <p class="intro">A seed sits on the ground line. The stem rises, leaves unfold, and a bud opens. Each species has its own silhouette and shares the same growth sequence.</p>
+  <figure class="specimens"><img src="flower-specimens.svg" alt="The four flower silhouettes side by side"><div class="names"><span>Cloud Bloom</span><span>Moon Bell</span><span>Orchid Veil</span><span>Peony Mist</span></div><figcaption>Specimen illustration drawn from the site's SVG geometry. This plate shows all four designs at full bloom.</figcaption></figure>
+  <div class="columns">
+    <div><section><h3>One to three flowers</h3><p>15 seconds gives one flower, 30 seconds gives two, and 60 seconds gives three. The site selects distinct types from the four available designs for a session.</p></section></div>
+    <div><section><h3>My Garden</h3><p>After a session with enough detected input, the garden shows the final growth of the saved bouquet. Multiple flowers share a ground line while retaining different heights.</p></section></div>
+  </div>
+  <footer><span>AET 330T AI Explorations</span><span>03</span></footer>
+</article>
+<article class="page">
+  <header><p class="kicker">Breath Garden</p><span>System diagram</span></header>
+  <div class="band"><p class="kicker">Implementation</p><h2>How it works</h2></div>
+  <div class="flow" aria-label="Microphone permission, sound analysis, SVG flower growth, saved garden">
+    <div><strong>01 · Request permission</strong><small>Start the microphone after the user taps Begin Breathe.</small></div><span>→</span>
+    <div><strong>02 · Calibrate and listen</strong><small>Use about 1.6 seconds of quiet sampling to estimate a reference level.</small></div>
+    <span class="down" aria-hidden="true">↓</span>
+    <div style="grid-column:3;grid-row:3"><strong>03 · Update flower growth</strong><small>Accepted input moves the SVG through the seed, stem, leaf, and bloom stages.</small></div><span style="grid-column:2;grid-row:3" aria-hidden="true">←</span>
+    <div style="grid-column:1;grid-row:3"><strong>04 · Save the result</strong><small>My Garden reconstructs the final bouquet from the browser's saved record.</small></div>
+  </div>
+  <div class="columns">
+    <div><section><h3>A static site</h3><p>I started from the Project 5 course template. HTML defines the screens, CSS handles layout and animation, and JavaScript uses Web Audio and SVG. GitHub Pages hosts the site.</p></section></div>
+    <div><section><h3>Privacy on the device</h3><p>The browser analyzes sound live. It stores the flower plan, session details, and growth state locally. The site does not record or upload microphone audio.</p></section></div>
+  </div>
+  <div class="callout"><h3>Why calibration matters</h3><p>The reference level is specific to the room and microphone. Input has to rise above it and persist briefly before it contributes to growth.</p></div>
+  <footer><span>AET 330T AI Explorations</span><span>04</span></footer>
+</article>
+<article class="page">
+  <header><p class="kicker">Breath Garden</p><span>Process and decisions</span></header>
+  <h2>What changed in testing</h2>
+  <div class="decisions">
+    <div>
+      <section class="decision"><h3>Move to live breath input</h3><p>The pitch proposed microphone-free Breathe. Live exhalation became the defining interaction, so permission and calibration became part of onboarding.</p></section>
+      <section class="decision"><h3>Clarify the visual correction</h3><p>When I said the sunflower-like bloom looked misaligned, the Agent moved the whole plant. I clarified that the center and petals were the issue. I eventually replaced that design with Orchid Veil and Peony Mist.</p></section>
+      <section class="decision"><h3>Restore the signal readout</h3><p>The glow gives a quiet visual acknowledgment. I tried the practice without the percentage and asked to bring it back so I could see how much sound the phone was receiving.</p></section>
+      <section class="decision"><h3>Make growth feel less demanding</h3><p>I asked for quicker response to gentle input. After reviewing the new animation, I kept the seed-to-bloom sequence and removed the underground roots.</p></section>
+    </div>
+    <aside class="side"><h3>Scope for the showcase</h3><p>Breathe is the selectable activity. Hum worked weakly in my phone tests at a comfortable distance and was removed from the home screen. Sing remains a future idea.</p><h3>What I would test earlier</h3><p>I would check permission, phone distance, and the first few seconds of real use on more than one phone before building another sound mode.</p></aside>
+  </div>
+  <footer><span>AET 330T AI Explorations</span><span>05</span></footer>
+</article>
+<article class="page">
+  <header><p class="kicker">Breath Garden</p><span>Verification and credits</span></header>
+  <h2>What I verified</h2>
+  <div class="checklist">
+    <p><strong>Phone observations.</strong> I saw Breathe grow flowers, found no obvious false triggering in my test, and confirmed the flower count and spacing felt right. Hum was much weaker at a comfortable phone distance.</p>
+    <p><strong>Software checks.</strong> On December 2, static checks passed for the deployed code at <a href="https://github.com/zehan-T/breath-garden/tree/5d8bf15">5d8bf15</a>. The page, JavaScript, and CSS responded over HTTPS. These checks did not involve a real microphone.</p>
+    <p><strong>Evidence still pending.</strong> November 30 peer-review observations and broader device testing are not documented in the materials available for this edition.</p>
+  </div>
+  <div class="callout"><h3>Next iteration</h3><p>I would explore a guided mode that works when microphone access is unavailable and test it alongside the existing sound-reactive practice.</p></div>
+  <section style="margin-top:21pt"><h3>Credits and references</h3>
+    <ul class="sources">
+      <li>Course Project 5 repository starter and UT Austin's letter-size brochure template.</li>
+      <li>Project concept, design direction, and phone testing by the developer. Codex assisted with implementation and checks. OpenAI image generation was used for the Phase 1 logo concept.</li>
+      <li>MDN Web Docs informed the browser implementation. <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia">Microphone access</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode">Web Audio analysis</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">Browser storage</a></li>
+    </ul>
+  </section>
+  <footer><span>AET 330T AI Explorations</span><span>06</span></footer>
+</article>
+</body>
+</html>
